@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Twilio Live Call</title>
+</head>
+<body>
+  <h2>Twilio Live Call Bridge</h2>
+  <button onclick="makeCall()">Start Call</button>
+
+  <script>
+    async function makeCall() {
+      const res = await fetch("/call", { method: "POST" });
+      const data = await res.json();
+      alert("Call SID: " + data.sid);
+    }
+  </script>
+</body>
+</html>
